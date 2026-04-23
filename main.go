@@ -42,25 +42,26 @@ func (g *Game) Siguiente() string {
 	return "+"
 }
 
+func revisar(a, b, c string) bool {
+	return a != "" && a == b && b == c
+}
+
 func (g *Game) Ganar() string {
-	for i := 0; i < 3; i++ {
-		if g.board[i][0] != "" && g.board[i][0] == g.board[i][1] && g.board[i][1] == g.board[i][2] {
+	for i := range 3 {
+		if revisar(g.board[i][0], g.board[i][1], g.board[i][2]) {
 			return g.board[i][0]
 		}
-	}
-
-	for i := 0; i < 3; i++ {
-		if g.board[0][i] != "" && g.board[0][i] == g.board[1][i] && g.board[1][i] == g.board[2][i] {
+		if revisar(g.board[0][i], g.board[1][i], g.board[2][i]) {
 			return g.board[0][i]
 		}
 	}
 
-	if g.board[0][0] != "" && g.board[0][0] == g.board[1][1] && g.board[1][1] == g.board[2][2] {
-		return g.board[0][0]
+	if revisar(g.board[0][0], g.board[1][1], g.board[2][2]) {
+		return g.board[1][1]
 	}
 
-	if g.board[0][2] != "" && g.board[0][2] == g.board[1][1] && g.board[1][1] == g.board[2][0] {
-		return g.board[0][2]
+	if revisar(g.board[0][2], g.board[1][1], g.board[2][0]) {
+		return g.board[1][1]
 	}
 
 	return ""
