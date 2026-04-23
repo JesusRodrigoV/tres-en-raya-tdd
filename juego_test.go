@@ -43,3 +43,40 @@ func TestTurnoDespuesDeMasEsX(t *testing.T) {
 	_ = juego.Play(1, 0)
 	assert.Equal(t, "X", juego.Siguiente())
 }
+
+// Requerimiento 3
+func TestSinGanador(t *testing.T) {
+	juego := NewGame()
+	_ = juego.Play(0, 0)
+	assert.Equal(t, "", juego.Ganar())
+}
+
+func TestGanadorHorizontal(t *testing.T) {
+	juego := NewGame()
+	_ = juego.Play(0, 0)
+	_ = juego.Play(1, 0)
+	_ = juego.Play(0, 1)
+	_ = juego.Play(1, 1)
+	_ = juego.Play(0, 2)
+	assert.Equal(t, "X", juego.Ganar())
+}
+
+func TestGanadorVertical(t *testing.T) {
+	juego := NewGame()
+	_ = juego.Play(0, 0)
+	_ = juego.Play(0, 1)
+	_ = juego.Play(1, 0)
+	_ = juego.Play(1, 1)
+	_ = juego.Play(2, 0)
+	assert.Equal(t, "X", juego.Ganar())
+}
+
+func TestGanadorDiagonal(t *testing.T) {
+	juego := NewGame()
+	_ = juego.Play(0, 0)
+	_ = juego.Play(0, 1)
+	_ = juego.Play(1, 1)
+	_ = juego.Play(0, 2)
+	_ = juego.Play(2, 2)
+	assert.Equal(t, "X", juego.Ganar())
+}

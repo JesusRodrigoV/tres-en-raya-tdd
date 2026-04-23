@@ -41,3 +41,27 @@ func (g *Game) Siguiente() string {
 	}
 	return "+"
 }
+
+func (g *Game) Ganar() string {
+	for i := 0; i < 3; i++ {
+		if g.board[i][0] != "" && g.board[i][0] == g.board[i][1] && g.board[i][1] == g.board[i][2] {
+			return g.board[i][0]
+		}
+	}
+
+	for i := 0; i < 3; i++ {
+		if g.board[0][i] != "" && g.board[0][i] == g.board[1][i] && g.board[1][i] == g.board[2][i] {
+			return g.board[0][i]
+		}
+	}
+
+	if g.board[0][0] != "" && g.board[0][0] == g.board[1][1] && g.board[1][1] == g.board[2][2] {
+		return g.board[0][0]
+	}
+
+	if g.board[0][2] != "" && g.board[0][2] == g.board[1][1] && g.board[1][1] == g.board[2][0] {
+		return g.board[0][2]
+	}
+
+	return ""
+}
