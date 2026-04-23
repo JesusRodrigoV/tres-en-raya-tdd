@@ -24,3 +24,22 @@ func TestLugarYaOcupado(t *testing.T) {
 	err := juego.Play(0, 0)
 	assert.Equal(t, ErrPositionOccupied, err)
 }
+
+// Requerimiento 2
+func TestPrimerTurnoEsX(t *testing.T) {
+	juego := NewGame()
+	assert.Equal(t, "X", juego.Siguiente())
+}
+
+func TestTurnoDespuesDeXEsMas(t *testing.T) {
+	juego := NewGame()
+	_ = juego.Play(0, 0)
+	assert.Equal(t, "+", juego.Siguiente())
+}
+
+func TestTurnoDespuesDeMasEsX(t *testing.T) {
+	juego := NewGame()
+	_ = juego.Play(0, 0)
+	_ = juego.Play(1, 0)
+	assert.Equal(t, "X", juego.Siguiente())
+}

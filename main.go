@@ -31,6 +31,7 @@ func (g *Game) Play(x, y int) error {
 	}
 	next := g.Siguiente()
 	g.board[x][y] = next
+	g.lastPlayer = next
 	return nil
 }
 
